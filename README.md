@@ -1,21 +1,61 @@
 # Weatheroni
 
-A browser-based weather dashboard using Weather by API Ninjas through a small Express proxy.
+A browser-based weather dashboard backed by a small **Express** API proxy. The server requests weather data from Weather by API Ninjas through RapidAPI, keeping the provider credential out of browser JavaScript.
 
-## Run locally
+## Features
+
+- Look up current weather by city.
+- Route provider requests through the Express server.
+- Validate the requested city before making an upstream request.
+- Apply an upstream request timeout.
+
+## Requirements
+
+- Node.js and npm
+- A RapidAPI account with access to the configured Weather by API Ninjas endpoint
+
+## Setup
 
 ```bash
+git clone https://github.com/harshit2k9/weatheroni.git
+cd weatheroni
 npm install
 ```
 
-Set `RAPIDAPI_KEY` in the server environment, then run `npm start` and open `http://localhost:3000`.
+Set the RapidAPI credential in the server environment:
 
-The RapidAPI key is now read on the server and is not sent to browser JavaScript. Rotate the key previously committed in `script.js` before deploying. Never commit API credentials.
+```bash
+# macOS / Linux
+export RAPIDAPI_KEY="your_api_key"
+
+# PowerShell
+$env:RAPIDAPI_KEY="your_api_key"
+```
+
+Start the application:
+
+```bash
+npm start
+```
+
+Open `http://localhost:3000` in your browser.
 
 ## API
 
-`GET /api/weather?city=Delhi` validates the city, applies a request timeout, and returns current provider data.
+```http
+GET /api/weather?city=Delhi
+```
 
-## Limitations
+The endpoint validates the city parameter, requests current provider data and returns the result to the client.
 
-Add rate limiting, caching, provider attribution/terms review, automated tests, and a retry-friendly error UI before production use.
+## Security
+
+The RapidAPI key is read by the server and must not be placed in browser code or committed to the repository. If a key was previously committed, rotate it with RapidAPI; a new `.gitignore` does not remove credentials from Git history.
+
+## Known limitations and next steps
+
+Before treating this as a public service, add rate limiting, caching, automated tests, retry-aware error handling and provider attribution/terms review. Confirm the API subscription and endpoint remain available.
+
+## License
+
+No license is currently declared.
